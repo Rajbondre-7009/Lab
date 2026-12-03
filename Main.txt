@@ -1,0 +1,12 @@
+04_Windows_Firewall
+05_Snort_IDS
+06_OpenSSL_Encryption
+07_OWASP_ZAP
+08_SQL_Injection
+09_XSS_Attack
+10_PGP_Digital_Signature
+11_Wireshark_Traffic_Analysis
+README
+01_Nmap
+02_OpenVAS_Greenbone
+03_John_the_Ripper
