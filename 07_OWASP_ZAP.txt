@@ -1,0 +1,42 @@
+OWASP ZAP – WEB APPLICATION SECURITY TESTING
+Purpose: Identify potential web application security issues.
+Use only localhost, intentionally vulnerable labs, or authorized targets.
+
+START ZAP
+Windows: Open OWASP ZAP from the Start Menu.
+Kali:
+zaproxy
+
+START A LOCAL STATIC TEST SERVER (in a separate terminal)
+python -m http.server 8000
+
+OPEN LOCAL TEST SITE
+http://127.0.0.1:8000
+
+GUI PROCEDURE
+1. Open ZAP.
+2. Quick Start > Manual Explore.
+3. Enter http://127.0.0.1:8000
+4. Launch the browser and browse the local site.
+5. Review the Sites tree and History.
+6. Use Spider/Crawl to discover pages.
+7. Run Active Scan only against an authorized vulnerable test app.
+8. Review Alerts and their evidence/solutions.
+
+PROXY DEFAULT EXAMPLE
+Address: 127.0.0.1
+Port: 8080
+Check the actual proxy port in ZAP settings.
+
+OPTIONAL REPORT
+1. Open Report > Generate Report.
+2. Select a report template and scope.
+3. Generate and save the report.
+
+SHORT NOTES
+Passive scan = observes traffic without actively attacking the application.
+Active scan = sends test requests to identify vulnerabilities.
+Spider = discovers application pages and links.
+Alert = a potential security finding.
+A basic Python static server is not a deliberately vulnerable application;
+use DVWA or OWASP Juice Shop for vulnerability demonstrations.

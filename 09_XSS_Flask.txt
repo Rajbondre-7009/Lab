@@ -1,0 +1,92 @@
+XSS – CROSS-SITE SCRIPTING USING FLASK
+Purpose: Demonstrate reflected XSS in a local Flask application and prevent
+it using HTML escaping. Do not test public websites without permission.
+
+INSTALL FLASK
+pip install flask
+
+CREATE VULNERABLE APP
+notepad xss_vulnerable.py
+
+Paste and save:
+------------------------------------------------------------
+from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return '''
+    <h2>XSS Demo</h2>
+    <form action="/search">
+      <input name="q" placeholder="Enter text">
+      <input type="submit">
+    </form>
+    '''
+
+@app.route("/search")
+def search():
+    name = request.args.get("q", "")
+    return f"<h3>Hello {name}</h3>"
+
+if __name__ == "__main__":
+    app.run(debug=True)
+------------------------------------------------------------
+
+RUN
+python xss_vulnerable.py
+
+OPEN
+http://127.0.0.1:5000
+
+NORMAL TEST
+Enter: World
+Expected: Hello World
+
+LOCAL LAB SCRIPT TEST
+<script>alert("XSS")</script>
+
+CREATE SECURE VERSION
+notepad xss_secure.py
+
+Paste and save:
+------------------------------------------------------------
+from flask import Flask, request
+from markupsafe import escape
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return '''
+    <h2>Secure XSS Demo</h2>
+    <form action="/search">
+      <input name="q">
+      <input type="submit">
+    </form>
+    '''
+
+@app.route("/search")
+def search():
+    name = escape(request.args.get("q", ""))
+    return f"<h3>Hello {name}</h3>"
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5001)
+------------------------------------------------------------
+
+RUN SECURE VERSION
+python xss_secure.py
+
+OPEN
+http://127.0.0.1:5001
+
+Enter the same script. It should display as text, not execute.
+
+SHORT NOTES
+Stored XSS = script saved and served later.
+Reflected XSS = input reflected immediately in a response.
+DOM-based XSS = unsafe client-side DOM manipulation.
+Prevention: output encoding, input validation, template auto-escaping,
+Content Security Policy, and safer DOM APIs such as textContent.
+Stop the Flask server with Ctrl+C.

@@ -1,0 +1,36 @@
+OPENVAS / GREENBONE – VULNERABILITY SCANNING
+Purpose: Identify known vulnerabilities and insecure configurations.
+Kali Linux. Initial feed synchronization may take a long time.
+
+INSTALL AND SET UP
+sudo apt update
+sudo apt install gvm -y
+sudo gvm-setup
+sudo gvm-check-setup
+sudo gvm-start
+
+OPEN WEB INTERFACE
+https://127.0.0.1:9392
+
+GUI PROCEDURE
+1. Log in to Greenbone Security Assistant.
+2. Configuration > Targets > New Target.
+3. Enter an authorized target IP address.
+4. Scans > Tasks > New Task.
+5. Select the target and scan configuration.
+6. Save and start the scan.
+7. Open the completed report.
+
+REPORT CHECKLIST
+- Vulnerability name
+- Severity: Critical / High / Medium / Low / Log
+- CVE identifier
+- Affected port and service
+- Recommended solution
+- Optional: remediate and run the scan again
+
+SHORT NOTES
+GVM = Greenbone Vulnerability Management.
+A target is the system being scanned. A task defines and runs a scan.
+A CVE is a public identifier for a known vulnerability.
+Only scan systems for which you have authorization.

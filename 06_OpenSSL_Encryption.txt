@@ -1,0 +1,50 @@
+OPENSSL – SYMMETRIC AND ASYMMETRIC ENCRYPTION
+Purpose: Encrypt and decrypt files using AES and RSA.
+Run in Windows CMD or Kali terminal. OpenSSL must be installed.
+
+CHECK AND CREATE INPUT
+openssl version
+echo This is a confidential message. > message.txt
+
+A. SYMMETRIC AES-256-CBC ENCRYPTION
+openssl enc -aes-256-cbc -salt -pbkdf2 -in message.txt -out message.enc
+
+Decrypt (use the same password):
+openssl enc -d -aes-256-cbc -pbkdf2 -in message.enc -out recovered.txt
+
+View decrypted file (Windows):
+type recovered.txt
+
+View decrypted file (Kali):
+cat recovered.txt
+
+B. ASYMMETRIC RSA ENCRYPTION
+Generate private key:
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out private_key.pem
+
+Extract public key:
+openssl rsa -pubout -in private_key.pem -out public_key.pem
+
+Encrypt with public key:
+openssl pkeyutl -encrypt -pubin -inkey public_key.pem -in message.txt -out rsa.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+
+Decrypt with private key:
+openssl pkeyutl -decrypt -inkey private_key.pem -in rsa.enc -out rsa_decrypted.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+
+View result:
+type rsa_decrypted.txt
+
+OPTIONAL HYBRID ENCRYPTION – THEORY
+1. Generate a random AES session key.
+2. Encrypt the file using AES.
+3. Encrypt the AES key using the receiver's RSA public key.
+4. Send the encrypted file and encrypted AES key.
+5. Receiver decrypts the AES key using the RSA private key.
+6. Receiver decrypts the file using AES.
+
+SHORT NOTES
+Plaintext = original readable data. Ciphertext = encrypted data.
+AES = symmetric encryption (same secret key).
+RSA = asymmetric encryption (public/private key pair).
+Never share the private key. RSA is generally used to protect a small
+session key, not to encrypt large files directly.

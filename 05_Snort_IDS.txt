@@ -1,0 +1,46 @@
+SNORT – INTRUSION DETECTION
+Purpose: Monitor packets and alert on traffic matching detection rules.
+Windows Snort 2.x example. Run CMD as Administrator.
+Assumes Snort is installed in C:\\Snort and Npcap is installed.
+
+CHECK INSTALLATION AND INTERFACES
+cd C:\\Snort\\bin
+snort -V
+snort -W
+
+BASIC CAPTURE (replace 1 with your interface number)
+snort -i 1
+
+CREATE A LOCAL ICMP RULE
+notepad C:\\Snort\\rules\\local.rules
+
+Add this line:
+alert icmp any any -> any any (msg:"ICMP Traffic Detected"; sid:1000001; rev:1;)
+
+ENSURE LOCAL RULES ARE INCLUDED
+notepad C:\\Snort\\etc\\snort.conf
+
+Ensure this line exists and is not commented:
+include $RULE_PATH/local.rules
+
+TEST CONFIGURATION
+cd C:\\Snort\\bin
+snort -T -c C:\\Snort\\etc\\snort.conf
+
+RUN IDS IN CONSOLE
+snort -i 1 -c C:\\Snort\\etc\\snort.conf -A console
+
+GENERATE AUTHORIZED TEST TRAFFIC IN ANOTHER CMD
+ping 8.8.8.8
+
+OPTIONAL HTTP RULE
+Add to local.rules:
+alert tcp any any -> any 80 (msg:"HTTP Traffic Detected"; sid:1000002; rev:1;)
+
+Restart Snort after changing rules.
+
+SHORT NOTES
+NIDS = Network Intrusion Detection System.
+Npcap captures network packets. SID = Snort Rule ID.
+-T = test configuration; -W = list interfaces; -A console = show alerts.
+An alert indicates a rule match; it does not automatically prove an attack.

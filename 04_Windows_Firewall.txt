@@ -1,0 +1,34 @@
+WINDOWS FIREWALL – BLOCK INCOMING TRAFFIC
+Purpose: Create and verify an inbound firewall rule.
+Run CMD as Administrator.
+
+CHECK FIREWALL
+netsh advfirewall show allprofiles
+
+ENABLE FIREWALL
+netsh advfirewall set allprofiles state on
+
+ADD INBOUND BLOCK RULE FOR TCP PORT 8080
+netsh advfirewall firewall add rule name="Block Port 8080" dir=in action=block protocol=TCP localport=8080
+
+VERIFY RULE
+netsh advfirewall firewall show rule name="Block Port 8080"
+
+OPTIONAL: DELETE RULE
+netsh advfirewall firewall delete rule name="Block Port 8080"
+
+GUI PROCEDURE
+1. Open Windows Defender Firewall with Advanced Security.
+2. Select Inbound Rules > New Rule.
+3. Select Port > TCP.
+4. Enter 8080.
+5. Select Block the connection.
+6. Select applicable profiles.
+7. Give the rule a name and finish.
+
+SHORT NOTES
+Inbound = traffic coming into the computer.
+Outbound = traffic leaving the computer.
+Block = deny matching traffic. Allow = permit matching traffic.
+To test, run a test service on port 8080 and connect from another
+authorized device. Remove the test rule when finished if no longer needed.

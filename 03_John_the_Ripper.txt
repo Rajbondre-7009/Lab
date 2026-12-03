@@ -1,0 +1,38 @@
+JOHN THE RIPPER – PASSWORD SECURITY TESTING
+Purpose: Test password strength using hashes generated for your own lab.
+Kali Linux.
+
+INSTALL
+sudo apt update
+sudo apt install john -y
+john --version
+
+GENERATE A SAMPLE MD5 HASH
+echo -n hello123 | md5sum
+
+Create hashes.txt and paste only the hash value (not the filename or other text).
+
+BASIC CRACKING
+john --format=Raw-MD5 hashes.txt
+john --show --format=Raw-MD5 hashes.txt
+
+DICTIONARY ATTACK
+sudo gzip -dk /usr/share/wordlists/rockyou.txt.gz
+john --wordlist=/usr/share/wordlists/rockyou.txt --format=Raw-MD5 hashes.txt
+john --show --format=Raw-MD5 hashes.txt
+
+INCREMENTAL / BRUTE-FORCE MODE
+john --format=Raw-MD5 --incremental hashes.txt
+
+OPTIONAL SESSION COMMANDS
+john --status
+john --restore
+
+SHORT NOTES
+A hash is a one-way digest of data, not encryption.
+Dictionary attack = tries words from a wordlist.
+Incremental mode = tries character combinations.
+--show = displays recovered passwords.
+--status = displays session progress.
+--restore = resumes a saved session.
+Use only hashes you created or are authorized to audit.

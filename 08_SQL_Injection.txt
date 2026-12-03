@@ -1,0 +1,74 @@
+SQL INJECTION – LOCAL PYTHON SQLITE DEMONSTRATION
+Purpose: Show how unsafe SQL string construction can be manipulated and
+how parameterized queries prevent SQL injection.
+Run only in your local lab.
+
+CHECK PYTHON
+python --version
+
+CREATE FILE
+notepad sql_injection_demo.py
+
+Paste this code and save:
+------------------------------------------------------------
+import sqlite3
+
+conn = sqlite3.connect("users.db")
+cursor = conn.cursor()
+
+cursor.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT, password TEXT)")
+cursor.execute("DELETE FROM users")
+users = [
+    ("admin", "admin123"),
+    ("student", "student123"),
+    ("teacher", "teacher123")
+]
+cursor.executemany(
+    "INSERT INTO users (username, password) VALUES (?, ?)", users
+)
+conn.commit()
+
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+# Vulnerable query – demonstration only
+query = (
+    "SELECT * FROM users WHERE username = '"
+    + username
+    + "' AND password = '"
+    + password
+    + "'"
+)
+print("Generated SQL:", query)
+cursor.execute(query)
+result = cursor.fetchone()
+
+print("Login successful!" if result else "Invalid credentials!")
+conn.close()
+------------------------------------------------------------
+
+RUN
+python sql_injection_demo.py
+
+NORMAL TEST
+Username: admin
+Password: admin123
+
+LOCAL LAB INJECTION TEST
+Username: admin' OR '1'='1' --
+Password: anything
+
+SECURE QUERY – REPLACE THE VULNERABLE QUERY SECTION WITH
+query = "SELECT * FROM users WHERE username = ? AND password = ?"
+cursor.execute(query, (username, password))
+result = cursor.fetchone()
+
+Run again:
+python sql_injection_demo.py
+
+SHORT NOTES
+SQLi = SQL Injection. String concatenation can let input change SQL logic.
+Parameterized queries keep data separate from SQL instructions.
+Other defenses: input validation, least privilege and safe error handling.
+The sample uses plaintext passwords only for a classroom demonstration;
+real applications must store securely salted password hashes.

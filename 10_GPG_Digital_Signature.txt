@@ -1,0 +1,55 @@
+GPG – DIGITAL SIGNATURE AND VERIFICATION
+Purpose: Create and verify a digital signature to check integrity and authenticity.
+Run in Windows CMD or Kali terminal.
+
+CHECK GPG
+gpg --version
+
+GENERATE KEY PAIR
+gpg --full-generate-key
+
+LIST KEYS
+gpg --list-keys
+gpg --list-secret-keys
+
+CREATE A FILE (Windows CMD)
+echo This is a confidential academic document. > message.txt
+
+CREATE DETACHED SIGNATURE
+gpg --detach-sign message.txt
+
+VERIFY SIGNATURE
+gpg --verify message.txt.sig message.txt
+
+EXPECTED RESULT
+Good signature (assuming the correct trusted public key is available).
+
+TAMPER TEST (Windows CMD)
+echo This is a modified academic document. > message.txt
+
+VERIFY AGAIN
+gpg --verify message.txt.sig message.txt
+
+EXPECTED RESULT
+BAD signature / verification failure.
+
+OPTIONAL ARMORED SIGNATURE
+gpg --armor --detach-sign message.txt
+
+VERIFY ARMORED SIGNATURE
+gpg --verify message.txt.asc message.txt
+
+EXPORT PUBLIC KEY
+gpg --export --armor student@example.com > publickey.asc
+
+IMPORT PUBLIC KEY
+gpg --import publickey.asc
+
+Replace student@example.com with the email used for your key.
+
+SHORT NOTES
+Private key = creates the signature.
+Public key = verifies the signature.
+Integrity = detects changes to the signed file.
+Authentication depends on trusting the signer's public key identity.
+Never share your private key or passphrase.

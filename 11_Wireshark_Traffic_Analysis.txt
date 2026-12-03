@@ -1,0 +1,64 @@
+WIRESHARK – NETWORK TRAFFIC ANALYSIS
+Purpose: Capture and analyze packets to identify possible security issues.
+Capture only traffic on your own device or an authorized network.
+
+WINDOWS BASIC COMMANDS
+ipconfig
+ping 127.0.0.1
+ping 8.8.8.8
+nslookup google.com
+
+OPEN WIRESHARK
+Windows: Start Menu > Wireshark.
+Kali:
+wireshark
+
+GUI PROCEDURE
+1. Select the active Wi-Fi or Ethernet interface.
+2. Double-click to start capture.
+3. Generate normal test traffic (for example, ping or DNS lookup).
+4. Click the red Stop button.
+5. File > Save As > network_analysis.pcapng.
+6. Apply display filters below.
+7. Select packets and expand Frame, Ethernet, IP, TCP/UDP and application layers.
+
+WIRESHARK DISPLAY FILTERS
+dns
+http
+tls
+tcp
+udp
+icmp
+arp
+ip
+ip.addr == 192.168.1.10
+ip.src == 192.168.1.10
+ip.dst == 192.168.1.1
+tcp.port == 80
+tcp.flags.syn == 1
+tcp.flags.reset == 1
+tcp.analysis.retransmission
+
+OPTIONAL TSHARK COMMANDS
+tshark --version
+tshark -D
+tshark -i 1
+tshark -i 1 -f "tcp"
+tshark -i 1 -f "udp"
+tshark -i 1 -f "icmp"
+tshark -i 1 -w capture.pcapng
+tshark -r capture.pcapng
+
+KALI INSTALLATION
+sudo apt update
+sudo apt install wireshark tshark -y
+
+SHORT NOTES
+Capture filter = decides which packets are captured.
+Display filter = filters packets already captured.
+DNS = domain name lookup; TCP = reliable transport; UDP = connectionless
+transport; ICMP = commonly used by ping; ARP = maps local IP to MAC.
+HTTP is generally unencrypted. TLS protects application data in transit.
+Wireshark can show TLS handshake metadata; encrypted payload normally
+requires authorized session keys to decrypt.
+Unusual packets do not automatically prove an attack; investigate context.
